@@ -1,5 +1,5 @@
 [project]
-name = "btc-rough-vol"
+name = "ko_test"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -9,7 +9,6 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "numpy>=2.5.4",
-    "torch>=2.14.1",
 ]
 
 [build-system]
