@@ -1,3 +1,3 @@
-Wie rau ist die Volatilität von Bitcoin, gemessen über Jahre mit neuronaler Kalibrierung des Rough-Bergomi-Modells.
+Eine Engine welche per ML das Risiko für einen Knock-out eines Knock-out-Schein bewertet und dies zuverlässiger als die Standardformeln schafft.
 
 work in progress
