@@ -186,5 +186,14 @@ def simulation():
     percentage = counter / 10000 * 100
     return (f"Von 10.000 sind {counter} in den KO gelaufen. Das sind {(percentage)}%")
 
-print(simulation())
-        
+def preis_rechner():
+    y = OELC(float(input("Enter Startstrike: ")),
+             float(input("Enter Startkurs: ")),
+             float(input("Enter Refzins: ")),
+             float(input("Enter Finauf: ")),
+             float(input("Enter A: ")),
+             float(input("Enter Bezugsverhältnis: ")),
+             input("Enter Typ: "))
+    print(y.price())
+
+preis_rechner()
