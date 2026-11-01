@@ -62,9 +62,9 @@ def test_knockout_werte(fall):
     x.tageVor((fall["eingabe"]["tage"]))
     x.setKurs(fall["eingabe"]["kurs_neu"])
     if "strike" in fall["erwartet"]:
-        assert x.getStrike() == pytest.approx(fall["erwartet"]["strike"], abs=0.01)
+        assert x.strike == pytest.approx(fall["erwartet"]["strike"], abs=0.01)
     if "barriere" in fall["erwartet"]:
-        assert x.getBarriere() == pytest.approx(fall["erwartet"]["barriere"], abs=0.01)
+        assert x.barriere == pytest.approx(fall["erwartet"]["barriere"], abs=0.01)
     if "preis" in fall["erwartet"]:
         assert x.price() == pytest.approx(fall["erwartet"]["preis"], abs=0.01)
     if "hebel" in fall["erwartet"]:

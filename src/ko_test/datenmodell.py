@@ -1,6 +1,6 @@
 import math
 import random
-import scipy.integrate as integral
+
 
 class OELC:
 
@@ -18,18 +18,12 @@ class OELC:
         self.knock_out = False
         self.A = sA
         if self.ktype == "long":
-            self.barriere = (1 + self.A) * self.strike
+            self.intType = 1
         else:
-            self.barriere = (1 - self.A) * self.strike
+            self.intType = -1
+        self.barriere = (1 + self.A*self.intType) * self.strike
         self.bezugsverhältnis = sBezug
         self.restwert = 0
-
-
-    def settlement(self):
-        return (self.kurs - self.strike)
-    
-    def f(self, x):
-        return self.refzins + (self.finauf * x)
     
     def price(self):
         if self.ktype == "long":
@@ -43,30 +37,19 @@ class OELC:
         else:
             return abs(self.kurs / self.price())
     
-    def setBarriere(self, nBarriere):
-        self.barriere = nBarriere
-    
-    def getBarriere(self):
-        return self.barriere
-    
-    def setStrike(self, nStrike):
-        self.strike = nStrike
-    
-    def getStrike(self):
-        return self.strike
-    
     def setKurs(self, nKurs):
         self.kurs = nKurs
         self.hebel = self.getHebel()
-        if self.ktype == "long":
-                if self.kurs <= self.barriere:
-                    self.knock_out = True
-                    self.restwert = max(self.kurs - self.strike, 0)
-        if self.ktype == "short":
-                if self.kurs >= self.barriere:
-                    self.knock_out = True
-                    self.restwert = max(self.strike - self.kurs, 0)
+        self.checkKO()
 
+    def checkKO(self):
+        if self.ktype == "long":
+            if self.kurs <= self.barriere:
+                self.knock_out = True
+        if self.ktype == "short":
+            if self.kurs >= self.barriere:
+                self.knock_out = True
+        self.restwert = max(self.intType * self.kurs - self.intType * self.strike, 0) * self.bezugsverhältnis
 
     def getKurs(self):
         return self.kurs
@@ -92,47 +75,40 @@ class OELC:
     def getTage(self):
         return self.tage
     
-    #def getRestwert(self):
-    #    return max(self.kurs - self.strike, 0)
+    def tagVor(self):
+        self.checkKO()
+        if self.knock_out == False:
+            self.scheinUpdate()
+    
+    def tageVor(self, zTage):
+        for x in range(zTage*10):
+            if self.knock_out == False:
+                self.tagVor()
+            else:
+                return
 
 
+    '''
     def tageVor(self, zTage):
         for x in range(zTage*10):
             if self.ktype == "long":
                 if self.kurs <= self.barriere:
                     self.knock_out = True
-                    self.restwert = max(self.kurs - self.strike, 0)
+                    self.restwert = max(self.kurs - self.strike, 0) * self.bezugsverhältnis
                     return
                 else:
                     self.scheinUpdate()
             if self.ktype == "short":
                 if self.kurs >= self.barriere:
                     self.knock_out = True
-                    self.restwert = max(self.strike - self.kurs, 0)
+                    self.restwert = max(self.strike - self.kurs, 0) * self.bezugsverhältnis
                     return
                 else: self.scheinUpdate()
-
+    '''
     def scheinUpdate(self):
-        if self.ktype == "long":
-            self.strike *= math.exp((self.refzins + self.finauf) * 1 / 3600)
-            self.barriere = (1 + self.A) * self.strike
-        if self.ktype == "short":
-            self.strike *= math.exp((self.refzins - self.finauf) * 1 / 3600)
-            self.barriere = (1 - self.A) * self.strike
+        self.strike *= math.exp((self.refzins + self.finauf*self.intType) * 1 / 3600)
+        self.barriere = (1 + self.A*self.intType) * self.strike
         self.hebel = self.getHebel() 
-    
-    '''
-    def setNKurs(self, nKurs):
-        self.kurs = nKurs
-        if self.ktype == "long":
-            self.strike *= math.exp((self.refzins + self.finauf) * self.tage / 360)
-            self.barriere = (1 + self.A) * self.strike
-
-        if self.ktype == "short":
-            self.strike *= math.exp((self.refzins + self.finauf) - self.tage / 360)
-            self.barriere = (1 - self.A) * self.strike
-        self.hebel = self.getHebel
-    '''
 
     def zeitVor(self, gTage):
         if self.knock_out == True:
@@ -154,9 +130,9 @@ class OELC:
                 nkurs = self.kurs * math.exp((mu - sigma**2 / 2) * dt + sigma * math.sqrt(dt) * random.gauss(0, 1))
                 self.kurs = nkurs
                 if nkurs <= self.barriere:
+                    self.restwert = max(self.kurs - self.strike, 0) * self.bezugsverhältnis
                     print(f"Knock-out passiert an Tag: {self.tage/10}. Mit Restwert: {self.restwert}.")
                     self.knock_out = True
-                    self.restwert = max(self.kurs - self.strike, 0)
                     return
                 else: 
                     self.strike *= math.exp((self.refzins + self.finauf) * 1 / 3600)
@@ -167,9 +143,10 @@ class OELC:
                 nkurs = self.kurs*math.exp((0.03-((0.2**2)/2)*(1/3600)+(0.2*math.sqrt(1/3600)*random.gauss(0, 1))))
                 self.kurs = nkurs
                 if nkurs >= self.barriere:
+                    self.restwert = max(self.kurs - self.strike, 0) * self.bezugsverhältnis
                     print(f"Knock-out passiert an Tag: {self.tage/10}. Mit Restwert: {self.restwert}.")
                     self.knock_out = True
-                    self.restwert = max(self.kurs - self.strike, 0)
+                    
                     return
                 else: 
                     self.strike *= math.exp((self.refzins - self.finauf) * 1 / 3600)
@@ -186,7 +163,7 @@ def simulation():
     percentage = counter / 10000 * 100
     return (f"Von 10.000 sind {counter} in den KO gelaufen. Das sind {(percentage)}%")
 
-def preis_rechner():
+def schein():
     y = OELC(float(input("Enter Startstrike: ")),
              float(input("Enter Startkurs: ")),
              float(input("Enter Refzins: ")),
@@ -194,6 +171,5 @@ def preis_rechner():
              float(input("Enter A: ")),
              float(input("Enter Bezugsverhältnis: ")),
              input("Enter Typ: "))
-    print(y.price())
+    return y
 
-preis_rechner()
