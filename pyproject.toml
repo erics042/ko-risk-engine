@@ -8,7 +8,10 @@ authors = [
 ]
 requires-python = ">=3.13"
 dependencies = [
+    "nasdaq-100-ticker-history",
     "numpy>=2.5.4",
+    "scipy>=1.18.1",
+    "yfinance>=1.7.0",
 ]
 
 [build-system]
@@ -20,3 +23,6 @@ dev = [
     "pytest>=9.1.1",
     "ruff>=0.17.1",
 ]
+
+[tool.uv.sources]
+nasdaq-100-ticker-history = { git = "https://github.com/jmccarrell/n100tickers" }
