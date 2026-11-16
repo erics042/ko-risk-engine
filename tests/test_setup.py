@@ -1,6 +1,10 @@
 import ko_test
 import pytest
 import ko_test.datenmodell
+from ko_test.pfade import DATA
+from pathlib import Path
+import pandas as pd
+import math
 
 
 def test_addition():
@@ -75,5 +79,49 @@ def test_knockout_werte(fall):
         assert x.knock_out == fall["erwartet"]["knock_out"]
     
 
+def test_high_low():
+    ordner = Path(f"{DATA}/processed/kurse")
+    for datei in ordner.glob("*.parquet"):
+        df = pd.read_parquet(datei, columns=['High', 'Low'])
+        assert (df['High'] >= df['Low']).all()
 
+def test_incl():
+    ordner = Path(f"{DATA}/processed/kurse")
+    fehler = list()
 
+    for datei in ordner.glob("*.parquet"):
+        df = pd.read_parquet(datei, columns=['Date', 'Open', 'High', 'Low', 'Close'])
+
+        open_zu_hoch  = df['Open']  > df['High']
+        open_zu_tief  = df['Open']  < df['Low']
+        close_zu_hoch = df['Close'] > df['High']
+        close_zu_tief = df['Close'] < df['Low']
+
+        verletzt = open_zu_hoch | open_zu_tief | close_zu_hoch | close_zu_tief
+        schlechte_zeilen = df[verletzt]
+
+        for _, zeile in schlechte_zeilen.iterrows():
+            fehler.append([datei.name, zeile['Date'], zeile['Open'],
+                           zeile['High'], zeile['Low'], zeile['Close']])
+
+    df_fehler = pd.DataFrame(fehler, columns=['Datei', 'Date', 'Open', 'High', 'Low', 'Close'])
+    print(df_fehler.to_string())
+    print(len(df_fehler), "verletzte Zeilen")
+
+    assert len(df_fehler) == 0
+
+def test_gt():
+    ordner = Path(f"{DATA}/processed/kurse")
+    for datei in ordner.glob("*.parquet"):
+        df = pd.read_parquet(datei, columns=['Date'])
+        assert df['Date'].is_monotonic_increasing == True
+        #assert pd.to_datetime(df.loc[x, 'Date']) < pd.to_datetime(df.loc[x+1, 'Date'])
+
+def test_no_dupl():
+    ordner = Path(f"{DATA}/processed/kurse")
+    for datei in ordner.glob("*.parquet"):
+        df = pd.read_parquet(datei, columns=['Date'])
+        assert df['Date'].duplicated().any() == False
+            
+
+            

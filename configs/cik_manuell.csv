@@ -1,0 +1,57 @@
+ticker,cik,firma_damals,status,datum,nachfolger_ticker,gueltig_bis,quelle,notiz
+KRFT,0001545158,Kraft Foods Group Inc.,fusioniert,2015-07-02,,,SEC-Archiv,Übergang an: KHC; Fusion mit H.J. Heinz zu Kraft Heinz
+CTRX,0001363851,Catamaran Corp,übernommen,2015-07-23,,,SEC-Archiv,Übergang an: UnitedHealth (OptumRx)
+DTV,0001465112,DIRECTV,übernommen,2015-07-24,,,SEC-Archiv,Übergang an: AT&T
+SIAL,0000090185,Sigma-Aldrich Corp,übernommen,2015-11-18,,,SEC-Archiv,Übergang an: Merck KGaA
+ALTR,0000768251,Altera Corp,übernommen,2015-12-28,,,Gedächtnis,Übergang an: Intel
+BRCM,0001054374,Broadcom Corp,übernommen,2016-02-01,,,Gedächtnis,Übergang an: Avago (heute AVGO)
+GMCR,0000909954,Keurig Green Mountain Inc.,übernommen,2016-03-03,,,Gedächtnis,Übergang an: JAB Holding
+SPLS,0000791519,Staples Inc.,übernommen,2017-09-12,,,Gedächtnis,Übergang an: Sycamore Partners
+LMCA,0001560385,Liberty Media Corp (Liberty Media Group),umgewandelt,2017-01-24,FWONA,,Gedächtnis,Tracking-Aktie wurde zur Formula One Group; Datum ca.
+LMCK,0001560385,Liberty Media Corp (Liberty Media Group),umgewandelt,2017-01-24,FWONK,,Gedächtnis,wie LMCA; Datum ca.
+LSXMA,0001560385,Liberty Media Corp (Liberty SiriusXM Group),umgewandelt,2024-09-09,,,Gedächtnis,Übergang an: SIRI; Tracking-Aktie in neue Sirius XM Holdings getauscht
+LSXMK,0001560385,Liberty Media Corp (Liberty SiriusXM Group),umgewandelt,2024-09-09,,,Gedächtnis,Übergang an: SIRI; wie LSXMA
+ENDP,0001593034,Endo International plc,pleite,2022-08-16,,,Gedächtnis,Chapter 11; Index vermutlich schon vorher verlassen - Mitgliedszeitraum prüfen
+LLTC,0000791907,Linear Technology Corp,übernommen,2017-03-10,,,Gedächtnis,Übergang an: Analog Devices
+WFM,0000865436,Whole Foods Market Inc.,übernommen,2017-08-28,,,Gedächtnis,Übergang an: Amazon
+BBBY,0000886158,Bed Bath & Beyond Inc.,pleite,2023-04-23,,,Gedächtnis,Chapter 11; Index vermutlich schon vorher verlassen - Mitgliedszeitraum prüfen
+SRCL,0000861878,Stericycle Inc.,übernommen,2024-11-04,,,Gedächtnis,Übergang an: WM; Index vermutlich schon vorher verlassen
+YHOO,0001011006,Yahoo! Inc.,umgewandelt,2017-06-13,AABA,,Gedächtnis,Kerngeschäft an Verizon verkauft; Rest als Altaba weitergeführt
+DISCA,0001437107,Discovery Inc.,umbenannt,2022-04-08,WBD,,SEC-Archiv,Fusion mit WarnerMedia; gleiche CIK wie WBD
+DISCK,0001437107,Discovery Inc.,umbenannt,2022-04-08,,,SEC-Archiv,Übergang an: WBD; Serie C in WBD-Aktien getauscht
+VIAB,0001339947,Viacom Inc.,fusioniert,2019-12-04,,,Gedächtnis,Übergang an: CBS (ViacomCBS)
+PCLN,0001075531,Priceline Group Inc.,umbenannt,2018-02-27,BKNG,,eigene Liste,gleiche CIK wie BKNG
+QVCA,0001355096,Liberty Interactive Corp (QVC Group),umbenannt,,QRTEA,,Gedächtnis,2018 in Qurate Retail umbenannt
+QRTEA,0001355096,Qurate Retail Inc.,umbenannt,,,,Gedächtnis,gleiche Firma wie QVCA; später in QVC Group umbenannt
+DISH,0001001082,DISH Network Corp,übernommen,2023-12-31,,,Gedächtnis,Übergang an: EchoStar (SATS)
+CA,0000356028,CA Inc.,übernommen,2018-11-05,,,Gedächtnis,Übergang an: Broadcom
+ESRX,0001532063,Express Scripts Holding Co,übernommen,2018-12-20,,,Gedächtnis,Übergang an: Cigna
+HOLX,0000859737,Hologic Inc.,übernommen,2026-04-07,,,Nachrichten 2026 (CIK Gedächtnis),Übergang an: Blackstone/TPG
+SHPG,0000936402,Shire plc,übernommen,2019-01-08,,,Gedächtnis,Übergang an: Takeda
+SYMC,0000849399,Symantec Corp,umbenannt,2019-11-04,NLOK,,Gedächtnis,später Gen Digital (GEN); Datum ca.
+NLOK,0000849399,NortonLifeLock Inc.,umbenannt,2022-11-08,GEN,,Gedächtnis,gleiche Firma wie SYMC; Datum ca.
+CTRP,0001269238,Ctrip.com International,umbenannt,,TCOM,,eigene Liste,2019 in Trip.com Group umbenannt; gleiche CIK wie TCOM
+CELG,0000816284,Celgene Corp,übernommen,2019-11-20,,,Gedächtnis,Übergang an: Bristol-Myers Squibb
+MYL,0001623613,Mylan N.V.,fusioniert,2020-11-16,,,Gedächtnis,Übergang an: Viatris (VTRS)
+WLTW,0001140536,Willis Towers Watson plc,umbenannt,,WTW,,Gedächtnis,2022 Tickerwechsel zu WTW
+CTXS,0000877890,Citrix Systems Inc.,übernommen,2022-09-30,,,Gedächtnis,Übergang an: Vista/Elliott
+ALXN,0000899866,Alexion Pharmaceuticals Inc.,übernommen,2021-07-21,,,Gedächtnis,Übergang an: AstraZeneca
+MXIM,0000743316,Maxim Integrated Products Inc.,übernommen,2021-08-26,,,Gedächtnis,Übergang an: Analog Devices
+CERN,0000804753,Cerner Corp,übernommen,2022-06-08,,,Gedächtnis,Übergang an: Oracle
+XLNX,0000743988,Xilinx Inc.,übernommen,2022-02-14,,,Gedächtnis,Übergang an: AMD
+FB,0001326801,Facebook Inc. (heute Meta Platforms),umbenannt,2022-06-09,META,,eigene Liste,Tickerwechsel; gleiche CIK wie META
+SPLK,0001353283,Splunk Inc.,übernommen,2024-03-18,,,Gedächtnis,Übergang an: Cisco
+ATVI,0000718877,Activision Blizzard Inc.,übernommen,2023-10-13,,,SEC-Suche,Übergang an: Microsoft
+SGEN,0001060736,Seagen Inc.,übernommen,2023-12-14,,,Gedächtnis,Übergang an: Pfizer
+WBA,0001618921,Walgreens Boots Alliance Inc.,übernommen,2025-08-28,,,Gedächtnis,Übergang an: Sycamore Partners
+ANSS,0001013462,ANSYS Inc.,übernommen,2025-07-17,,,Gedächtnis,Übergang an: Synopsys
+EA,0000712515,Electronic Arts Inc.,übernommen,2026-08-04,,,Nachrichten 2026 (CIK Gedächtnis),Übergang an: PIF/Silver Lake/Affinity
+WBD,0001437107,Warner Bros. Discovery Inc.,übernommen,2026-10-06,,,SEC-Archiv + Nachrichten 2026,Übergang an: Paramount Skydance; gleiche CIK wie DISCA/DISCK
+VIP,0001468091,VimpelCom Ltd (heute VEON),umbenannt,,VEON,,Gedächtnis,Ticker VIP heute von anderer Firma genutzt; automatische CIK ersetzen
+SNDK,0001000180,SanDisk Corp (alt),übernommen,2016-05-12,,2016-05-12,Gedächtnis,Übergang an: Western Digital; neue SanDisk ab 2025 hat CIK 0002023554 - zwei verschiedene Aktien
+BATRA,0001560385,Liberty Media Corp (Liberty Braves Group),umgewandelt,2023-07-18,,2023-07-18,Gedächtnis,Übergang an: Atlanta Braves Holdings; danach CIK 0001958140; Datum ca.
+BATRK,0001560385,Liberty Media Corp (Liberty Braves Group),umgewandelt,2023-07-18,,2023-07-18,Gedächtnis,Übergang an: Atlanta Braves Holdings; wie BATRA
+LILA,0001570585,Liberty Global plc (LiLAC Group),umgewandelt,2017-12-29,,2017-12-29,Gedächtnis,Übergang an: Liberty Latin America; danach CIK 0001712184
+LILAK,0001570585,Liberty Global plc (LiLAC Group),umgewandelt,2017-12-29,,2017-12-29,Gedächtnis,Übergang an: Liberty Latin America; wie LILA
+FOXA,0001308161,Twenty-First Century Fox Inc.,übernommen,2019-03-20,,2019-03-19,Gedächtnis,Übergang an: Disney + Fox Corp; danach Fox Corp mit CIK 0001754301 - zwei verschiedene Aktien; Daten ca.
+FOX,0001308161,Twenty-First Century Fox Inc.,übernommen,2019-03-20,,2019-03-19,Gedächtnis,Übergang an: Disney + Fox Corp; wie FOXA
