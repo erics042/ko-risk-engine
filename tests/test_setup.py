@@ -1,9 +1,11 @@
 import ko_test
 import pytest
 import ko_test.datenmodell
+from ko_test.baseline.simulation import simulation
 from ko_test.pfade import DATA
 from pathlib import Path
 import pandas as pd
+from ko_test.baseline.formel import barrierenformel
 import math
 
 
@@ -122,6 +124,20 @@ def test_no_dupl():
     for datei in ordner.glob("*.parquet"):
         df = pd.read_parquet(datei, columns=['Date'])
         assert df['Date'].duplicated().any() == False
+
+FAELLE_FORMEL = [
+    (0.05, 0.02, 21, "long", 0.0),
+    (0.05, 0.02, 21, "short", 0.0),
+    (0.03, 0.02, 5, "long", 0.001),
+    (0.03, 0.02, 5, "short", 0.001),
+]
+
+@pytest.mark.parametrize("d, vola, t, richtung, drift", FAELLE_FORMEL)
+def test_formel_gegen_simulation(d, vola, t, richtung, drift):
+    formel = barrierenformel(d, vola, t, richtung, drift)
+    sim = simulation(d, vola, t, richtung, drift)
+    assert formel == pytest.approx(sim, abs=0.015)
+
             
 
             

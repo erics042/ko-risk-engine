@@ -126,7 +126,7 @@ class OELC:
         if self.ktype == "long":
             for x in range(gTage):
                 self.tage += 1
-                mu, sigma, dt = 0.03, 0.2, 1/3600
+                mu, sigma, dt = 0.03, 0.2, 0.001
                 nkurs = self.kurs * math.exp((mu - sigma**2 / 2) * dt + sigma * math.sqrt(dt) * random.gauss(0, 1))
                 self.kurs = nkurs
                 if nkurs <= self.barriere:
@@ -135,12 +135,12 @@ class OELC:
                     self.knock_out = True
                     return
                 else: 
-                    self.strike *= math.exp((self.refzins + self.finauf) * 1 / 3600)
+                    self.strike *= math.exp((self.refzins + self.finauf) * 0.001)
                     self.barriere = (1 + self.A) * self.strike
         else:
             for x in range(gTage):
                 self.tage += 1
-                nkurs = self.kurs*math.exp((0.03-((0.2**2)/2)*(1/3600)+(0.2*math.sqrt(1/3600)*random.gauss(0, 1))))
+                nkurs = self.kurs*math.exp((0.03-((0.2**2)/2)*(0.001)+(0.2*math.sqrt(0.001)*random.gauss(0, 1))))
                 self.kurs = nkurs
                 if nkurs >= self.barriere:
                     self.restwert = max(self.kurs - self.strike, 0) * self.bezugsverhältnis
@@ -152,16 +152,17 @@ class OELC:
                     self.strike *= math.exp((self.refzins - self.finauf) * 1 / 3600)
                     self.barriere = (1 - self.A) * self.strike
 
-def simulation():
+def simulation(days):
     counter = 0
     percentage = 0
-    for x in range(10000):
+    for x in range(20000):
         x = OELC(5370, 5700, 0.03, 0.015, 0.015, 1, "long")
-        x.zeitVor(3600)
+        x.zeitVor(1000*days)
         if x.knock_out == True:
             counter += 1
     percentage = counter / 10000 * 100
-    return (f"Von 10.000 sind {counter} in den KO gelaufen. Das sind {(percentage)}%")
+    return percentage
+    #return (f"Von 10.000 sind {counter} in den KO gelaufen. Das sind {(percentage)}%")
 
 def schein():
     y = OELC(float(input("Enter Startstrike: ")),
