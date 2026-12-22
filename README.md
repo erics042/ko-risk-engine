@@ -1,43 +1,45 @@
-# Knock-out-Risiko-Engine
+# Knock-out Risk Engine
 
-Wie wahrscheinlich wird ein Knock-out-Schein in den nächsten 1, 5 oder 21 Handelstagen ausgeknockt? Die Engine vergleicht dafür die Standard-Barrierenformel mit einem Modell, das auf historischen Kursen des Nasdaq-100 trainiert wurde, und zeigt, wo die Formel das Risiko falsch einschätzt.
+How likely is a knock-out certificate (turbo) to be knocked out within the next 1, 5 or 21 trading days? The engine compares the standard barrier-hitting formula with a model trained on historical Nasdaq-100 prices and shows where the formula misjudges the risk.
 
-**Stand:** erste Version (Dezember 2026), work in progress.
+**Status:** first version (December 2026), work in progress.
 
-## Ergebnis
+## Result
 
-Die Barrierenformel unterschätzt das Knock-out-Risiko bei weit entfernten Barrieren deutlich, am stärksten in ruhigen Marktphasen: Wo sie für 21 Tage etwa 2 % angibt, wurden Scheine in etwa 9 % der Fälle ausgeknockt. Eine logistische Regression senkt auf ungesehenen Jahren (ab 2023) den Brier-Score von 0,1107 auf 0,1092 und behebt die Unterschätzung in ruhigen Phasen fast vollständig.
+The barrier formula clearly underestimates knock-out risk for distant barriers, most of all in calm markets: where it predicts about 2 % over 21 days, certificates were actually knocked out in about 9 % of cases. On unseen years (2023 onwards), a logistic regression lowers the Brier score from 0.1107 to 0.1092 and almost removes the underestimation in calm periods.
 
-![Kalibrierung der Barrierenformel](docs/kalibrierung.png)
+![Calibration of the barrier formula](docs/kalibrierung.png)
 
-Punkte über der Diagonale bedeuten: Es wurde öfter ausgeknockt, als die Formel vorhergesagt hat.
+Points above the diagonal mean that knock-outs happened more often than the formula predicted.
 
-## Daten
+## Data
 
-- Nasdaq-100 ab 2015 mit historischer Mitgliedschaft, also auch Aktien, die heute nicht mehr im Index sind (gegen den Survivorship Bias)
-- Tageskurse von Yahoo Finance und EODHD, VXN und VIX von FRED
-- Die Daten liegen nicht im Repository. EODHD ist kostenpflichtig.
+- Nasdaq-100 since 2015 with point-in-time membership, including stocks that have since left the index (to avoid survivorship bias)
+- Daily prices from Yahoo Finance and EODHD, VXN and VIX from FRED
+- The data is not included in this repository. EODHD is a paid source.
 
-## Benutzung
+## Usage
 
-Voraussetzungen: [uv](https://docs.astral.sh/uv/) und eine Datei `.env` im Projektordner mit `SEC_USER_AGENT` und `EODHD_API`.
+Requirements: [uv](https://docs.astral.sh/uv/) and a `.env` file in the project folder with `SEC_USER_AGENT` and `EODHD_API`.
 
 ```
 uv sync
-uv run python src/ko_test/daten/pipeline.py     # Daten laden und aufbereiten
-uv run python src/ko_test/auswertung.py         # Auswertungstabelle der Formel
-uv run python src/ko_test/modelle/training.py   # Modell trainieren
-uv run python src/ko_test/console.py            # Schein eingeben, Wahrscheinlichkeiten ausgeben
-uv run pytest                                   # Tests
+uv run python src/ko_test/daten/pipeline.py     # download and prepare the data
+uv run python src/ko_test/auswertung.py         # evaluation table for the formula
+uv run python src/ko_test/modelle/training.py   # train the model
+uv run python src/ko_test/console.py            # enter a certificate, get knock-out probabilities
+uv run pytest                                   # tests
 ```
 
-## Grenzen
+The code and the console output are in German.
 
-- Tagesdaten: Hoch und Tief sind nur eine Näherung für den Kurs, den der Emittent beobachtet.
-- Im Testzeitraum ab 2023 gab es wenige unruhige Tage, für hohe Volatilität ist die Aussage unsicher.
-- Termine der Quartalszahlen sind noch nicht enthalten.
-- Es fehlen FOX, FOXA und LSXMA (etwa 1,5 % der Daten).
+## Limitations
 
-## Nächste Schritte
+- Daily data: high and low only approximate the price the issuer actually monitors.
+- The test period from 2023 has few high-volatility days, so results for turbulent markets are uncertain.
+- Earnings dates are not included yet.
+- FOX, FOXA and LSXMA are missing (about 1.5 % of the data).
 
-Walk-forward-Validierung Jahr für Jahr, LightGBM, Quartalszahlen und Trend als Merkmale, Depotsicht mit Szenarien.
+## Next steps
+
+Walk-forward validation year by year, LightGBM, earnings dates and trend as features, portfolio view with stress scenarios.
