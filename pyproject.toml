@@ -1,7 +1,7 @@
 [project]
 name = "ko_test"
 version = "0.1.0"
-description = "Add your description here"
+description = "Estimates knock-out probabilities for turbo certificates and shows where the standard barrier formula underestimates the risk."
 readme = "README.md"
 authors = [
     { name = "Eric S", email = "276299217+erics042@users.noreply.github.com" }
